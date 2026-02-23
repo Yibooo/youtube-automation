@@ -1,0 +1,56 @@
+{
+  "channel": {
+    "name": "癒やしの自然音",
+    "description_template": "【{title}】\n\n眠れない夜に。作業・勉強のお供に。\n{duration}分間の純粋な自然音をお届けします。\n\nBGMなし・広告収益化のみ・著作権フリー\n\n#寝落ち #自然音 #睡眠 #作業用 #{keyword}"
+  },
+  "themes": [
+    {
+      "id": "rain",
+      "name": "雨音",
+      "keyword": "雨音",
+      "description": "静かな雨の音"
+    },
+    {
+      "id": "forest",
+      "name": "森の音",
+      "keyword": "森",
+      "description": "鳥のさえずりと葉のそよぎ"
+    },
+    {
+      "id": "fire",
+      "name": "焚き火",
+      "keyword": "焚き火",
+      "description": "暖かい炎のパチパチ音"
+    },
+    {
+      "id": "ocean",
+      "name": "波の音",
+      "keyword": "海",
+      "description": "穏やかな波の音"
+    },
+    {
+      "id": "stream",
+      "name": "小川のせせらぎ",
+      "keyword": "川",
+      "description": "清らかな水の流れる音"
+    }
+  ],
+  "video": {
+    "duration_minutes": 30,
+    "resolution": "1920x1080",
+    "fps": 1,
+    "audio_bitrate": "192k",
+    "video_codec": "libx264",
+    "audio_codec": "aac"
+  },
+  "mission_control": {
+    "convex_url": "https://proper-meerkat-253.convex.cloud"
+  },
+  "youtube": {
+    "credentials_file": "credentials.json",
+    "token_file": "token.json",
+    "category_id": "22",
+    "privacy_status": "unlisted",
+    "tags": ["寝落ち", "自然音", "睡眠", "作業用BGM", "ASMR", "癒やし", "リラックス"]
+  }
+}

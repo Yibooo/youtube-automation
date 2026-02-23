@@ -1,0 +1,18 @@
+venv/
+__pycache__/
+*.pyc
+
+# 認証情報（絶対にコミットしない）
+credentials.json
+token.json
+
+# 生成ファイル（容量大）
+output/audio/*.wav
+output/video/*.mp4
+output/images/*.png
+
+# ログ
+logs/*.log
+
+# macOS
+.DS_Store
