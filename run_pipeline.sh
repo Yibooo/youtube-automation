@@ -1,9 +1,7 @@
 #!/bin/bash
 # ============================================================
-# YouTube 自然音動画 全自動パイプライン
-# 使い方: ./run_pipeline.sh <theme_id> [minutes]
-# 例:     ./run_pipeline.sh rain 30
-# テーマ: rain / forest / fire / ocean / stream
+# 2chお金スレ読み上げ 全自動パイプライン
+# 使い方: ./run_pipeline.sh
 # ============================================================
 set -e
 
@@ -14,40 +12,38 @@ LOG_DIR="$DIR/logs"
 mkdir -p "$LOG_DIR"
 LOG="$LOG_DIR/pipeline_$(date +%Y%m%d_%H%M%S).log"
 
-THEME="${1:-rain}"
-MINS="${2:-30}"
-
 exec > >(tee -a "$LOG") 2>&1
 
 echo ""
-echo "╔══════════════════════════════════════╗"
-echo "║  YouTube 自然音 自動パイプライン     ║"
-echo "╠══════════════════════════════════════╣"
-echo "║  テーマ : $THEME"
-echo "║  尺     : ${MINS}分"
-echo "║  開始   : $(date '+%Y/%m/%d %H:%M:%S')"
-echo "╚══════════════════════════════════════╝"
+echo "╔══════════════════════════════════════════╗"
+echo "║   2chお金スレ 自動パイプライン           ║"
+echo "║   開始: $(date '+%Y/%m/%d %H:%M:%S')          ║"
+echo "╚══════════════════════════════════════════╝"
 echo ""
 
 START=$(date +%s)
 
-echo "🎵 STEP 1/4: 自然音生成"
-"$PY" "$S/1_generate_nature_sound.py" "$THEME" "$MINS"
+echo "📜 STEP 1/5: スクリプト選択"
+"$PY" "$S/1_select_script.py"
 
 echo ""
-echo "🖼️  STEP 2/4: サムネイル生成"
-"$PY" "$S/2_generate_thumbnail.py" "$THEME" "$MINS"
+echo "🎙️  STEP 2/5: TTS生成 (VOICEVOX)"
+"$PY" "$S/2_generate_tts.py"
 
 echo ""
-echo "🎬 STEP 3/4: 動画生成"
-"$PY" "$S/3_build_video.py" "$THEME"
+echo "🖼️  STEP 3/5: サムネイル生成"
+"$PY" "$S/3_generate_thumbnail.py"
 
 echo ""
-echo "📤 STEP 4/4: YouTube投稿"
-"$PY" "$S/4_upload_youtube.py" "$THEME" "" "$MINS"
+echo "🎬 STEP 4/5: スライドショー動画生成"
+"$PY" "$S/4_build_slideshow.py"
+
+echo ""
+echo "📤 STEP 5/5: YouTube投稿 (public)"
+"$PY" "$S/5_upload_youtube.py"
 
 END=$(date +%s)
 echo ""
-echo "╔══════════════════════════════════════╗"
+echo "╔══════════════════════════════════════════╗"
 echo "║  ✅ 完了!  所要: $(( (END-START)/60 ))分$(( (END-START)%60 ))秒"
-echo "╚══════════════════════════════════════╝"
+echo "╚══════════════════════════════════════════╝"

@@ -1,56 +1,63 @@
 {
   "channel": {
-    "name": "癒やしの自然音",
-    "description_template": "【{title}】\n\n眠れない夜に。作業・勉強のお供に。\n{duration}分間の純粋な自然音をお届けします。\n\nBGMなし・広告収益化のみ・著作権フリー\n\n#寝落ち #自然音 #睡眠 #作業用 #{keyword}"
+    "name": "2chお金スレ",
+    "concept": "2chの匿名掲示板から、お金にまつわるリアルな体験談を読み上げる",
+    "pivot_date": "2026-03-17",
+    "pivot_from": "自然音BGM",
+    "pivot_hypothesis": "AI生成でも「コンテンツの信頼（2ch匿名体験談）」があれば再生される"
   },
-  "themes": [
-    {
-      "id": "rain",
-      "name": "雨音",
-      "keyword": "雨音",
-      "description": "静かな雨の音"
-    },
-    {
-      "id": "forest",
-      "name": "森の音",
-      "keyword": "森",
-      "description": "鳥のさえずりと葉のそよぎ"
-    },
-    {
-      "id": "fire",
-      "name": "焚き火",
-      "keyword": "焚き火",
-      "description": "暖かい炎のパチパチ音"
-    },
-    {
-      "id": "ocean",
-      "name": "波の音",
-      "keyword": "海",
-      "description": "穏やかな波の音"
-    },
-    {
-      "id": "stream",
-      "name": "小川のせせらぎ",
-      "keyword": "川",
-      "description": "清らかな水の流れる音"
-    }
-  ],
+  "script_bank": {
+    "directory": "script_bank/",
+    "total_scripts": 20,
+    "topics": [
+      "資産1000万達成後の変化",
+      "300万達成でわかったお金の本質",
+      "NISA後悔談",
+      "副業で年収アップ",
+      "節約で300万貯めた",
+      "FIRE達成と失敗",
+      "個別株で損失",
+      "年収400万で1000万作る",
+      "独身高資産の孤独",
+      "インデックス10年の結果",
+      "貯金ゼロから100万",
+      "結婚で貯蓄3倍",
+      "新卒から投資した結果",
+      "2000万FIREの試算ミス",
+      "実家暮らし500万",
+      "株で資産半減",
+      "月3万積立10年",
+      "転職で年収200万アップ",
+      "ミニマリストで節約",
+      "5000万の幸福論"
+    ]
+  },
   "video": {
-    "duration_minutes": 30,
     "resolution": "1920x1080",
-    "fps": 1,
-    "audio_bitrate": "192k",
+    "fps": 25,
+    "audio_bitrate": "128k",
     "video_codec": "libx264",
-    "audio_codec": "aac"
+    "audio_codec": "aac",
+    "title_slide_duration": 4,
+    "end_slide_duration": 4
   },
-  "mission_control": {
-    "convex_url": "https://proper-meerkat-253.convex.cloud"
+  "tts": {
+    "voicevox_url": "http://localhost:50021",
+    "speaker_itch": 3,
+    "speaker_res": 2,
+    "speed_scale": 1.1
   },
   "youtube": {
     "credentials_file": "credentials.json",
     "token_file": "token.json",
-    "category_id": "22",
-    "privacy_status": "unlisted",
-    "tags": ["寝落ち", "自然音", "睡眠", "作業用BGM", "ASMR", "癒やし", "リラックス"]
+    "category_id": "27",
+    "privacy_status": "public",
+    "tags_base": [
+      "2ch", "お金", "投資", "資産形成", "NISA", "節約",
+      "FIRE", "貯金", "インデックス投資", "2chまとめ", "2chお金スレ"
+    ]
+  },
+  "mission_control": {
+    "convex_url": "https://proper-meerkat-253.convex.cloud"
   }
 }
